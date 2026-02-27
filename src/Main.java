@@ -1,6 +1,6 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
 
@@ -8,40 +8,75 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        Mascota m1 = new Mascota("m", 2, 5);
+
 
         int opcion;
 
+
+
+        List<Mascota> lstlista = new ArrayList<>();
+        int op = 0;
+
         do {
-            System.out.println("1. Mostrar ficha");
-            System.out.println("2. Cumplir años");
-            System.out.println("3. Engordar");
-            System.out.println("4. Adelgazar");
-            System.out.println("5. Enfermar");
-            System.out.println("6. Recuperar salud");
-            System.out.println("0. Salir");
+
+            System.out.println("1. Crear  ficha");
+            System.out.println("2. Moatra LIsta");
+            System.out.println("3. Salir");
+            System.out.println("4. Selecciona una opcion ");
+
             opcion = sc.nextInt();
 
-            if (opcion == 1) {
-                m1.mostrarFicha();
-            }
-            if (opcion == 2) {
-                m1.cumplirAnios();
-            }
-            if (opcion == 3) {
-                m1.peso();
-            }
-            if (opcion == 4) {
-                m1.engordar();
-            }
-            if (opcion == 5) {
-                m1.enfermar();
-            }
-            if (opcion == 6) {
-                m1.recuperarSalud();
+
+            switch (op){
+                case 1:
+                    System.out.println("1. CREAR FICHA");
+
+                    System.out.println("INGRESE EL NOMBRE ");
+                    String nombre = sc.next();
+
+                    System.out.println("INGRESE LA ESPECIE");
+                    String especie = sc.next();
+
+                    System.out.println("INGRESAR LA EDAD");
+                    String edad = sc.next();
+
+                    System.out.println("INGRESAR EL PESO");
+                    String peso = sc.next();
+
+                    Mascota md1 = new Mascota(nombre, especie, edad,peso);
+                    lstlista.add(md1);
+                    break;
+
+                case 2:
+                    for (Mascota m : lstlista){
+                        System.out.println(m);
+                    }
+                    break;
+
+                case 3:
+                    String nombre1;
+                    System.out.println("ingrese el nombre de la mascota ");
+                    nombre1 = sc.next();
+
+                    if (lstlista.isEmpty()) {
+                        System.out.println("LA LSITA NO TIENE ELEMENTOS ");
+
+                    }
+
+                    Mascota md2 = null;
+
+                    for (Mascota m: lstlista){
+                        if(m.getNombre().equalsIgnoreCase(nombre1)){
+                            md2 = m;
+                            System.out.println(md2.toString());
+                        }
+                    }
             }
 
-        } while (opcion != 0);
+
+
+
+        } while (opcion != 7);
 
     }
 }
