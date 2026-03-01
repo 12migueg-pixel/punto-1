@@ -2,21 +2,59 @@ public class Mascota {
     private String nombre;
     private String especie;
     private int edad;
-    double peso;
+    private double peso;
     private boolean saludable;
 
 
-    public Mascota(String nombre, String especie, int edad, double peso, boolean saludable) {
+    public Mascota(String nombre, String especie, int edad, double peso) {
         this.nombre = nombre;
         this.especie = especie;
         this.edad = edad;
         this.peso = peso;
-        this.saludable = saludable;
-
-
+        this.saludable = true;
     }
 
-    public Mascota(String nombre, String especie, String edad, String peso) {
+    public int cumplirAnios(){
+        edad++;
+        return edad;
+    }
+
+    public double engordar(double cantidad){
+        if (cantidad > 0){
+            peso += cantidad;
+        }
+        return peso;
+    }
+
+    public double adelgazar(double cantidad){
+        if (cantidad > 0 ){
+            if (peso - cantidad >= 0){
+                peso -= cantidad;
+            }
+        }
+        return cantidad;
+    }
+
+    public boolean enfermar (){
+        saludable = false;
+        return saludable;
+    }
+
+    public boolean recuperarSalud (){
+        saludable = true;
+        return saludable;
+    }
+
+
+
+    @Override
+    public String toString() {
+        return "Nombre: " + nombre +
+                "\nEspecie: " + especie +
+                "\nEdad: " + edad +
+                "\nPeso: " + peso +
+                "\nSaludable: " + saludable +
+                "\n----------------------";
     }
 
     public String getNombre() {
@@ -59,17 +97,5 @@ public class Mascota {
         this.saludable = saludable;
     }
 
-    
 
-    public void mostrarFicha() {
-        System.out.println("Nombre: " + nombre);
-        System.out.println("Espesi: " + especie);
-        System.out.println("Edad: " + edad);
-        System.out.println("Peso: " + peso);
-        System.out.println("Saludable: " + saludable);
-        System.out.println("----------------------");
-    }
-
-    public void peso() {
-    }
 }

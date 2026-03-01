@@ -27,7 +27,7 @@ public class Main {
             opcion = sc.nextInt();
 
 
-            switch (op){
+            switch (opcion){
                 case 1:
                     System.out.println("1. CREAR FICHA");
 
@@ -38,10 +38,10 @@ public class Main {
                     String especie = sc.next();
 
                     System.out.println("INGRESAR LA EDAD");
-                    String edad = sc.next();
+                    int edad = Integer.parseInt(sc.next());
 
                     System.out.println("INGRESAR EL PESO");
-                    String peso = sc.next();
+                    double peso = Double.parseDouble(sc.next());
 
                     Mascota md1 = new Mascota(nombre, especie, edad,peso);
                     lstlista.add(md1);
@@ -71,12 +71,20 @@ public class Main {
                             System.out.println(md2.toString());
                         }
                     }
+                case 4:
+                    System.out.println(" saliendo del sistema..... ");
+                    break;
+
+                default:
+                    System.out.println("opcion invalida");
             }
 
 
 
 
-        } while (opcion != 7);
+        } while (opcion != 4);
+
+        sc.close();
 
     }
 }
